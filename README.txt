@@ -2,7 +2,7 @@
 
 이 폴더 안의 파일을 그대로 저장소 맨 위에 올리면 돼요.
 - index.html (맨 위)
-- js/ 폴더 (data.js, art.js, brooder.js, care.js, game.js, book.js, man.js)
+- js/ 폴더 (data.js, art.js, brooder.js, care.js, game.js, book.js, man.js, tour.js)
 
 인터넷이 연결돼 있어야 하는 것: 글꼴(구글 폰트)과 '그림으로 저장'에 쓰는 html2canvas(cdnjs). 나머지는 모두 이 폴더 안에 있어요.
 깃허브 페이지에서는 '인쇄하기'와 '수첩 파일로 저장' 버튼이 바로 보여요.

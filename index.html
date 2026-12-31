@@ -89,12 +89,19 @@ button:disabled{opacity:.4;cursor:default}
 #menuP button{width:100%}body:not(.rt) #menuP .rt{display:none}#amB{font:14px Jua,sans-serif;border:0;border-radius:12px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;pointer-events:auto}#amB i{width:9px;height:9px;border-radius:50%;display:inline-block}#amB.man{background:#e8f4d8;color:#3d6a1f}#amB.man i{background:#5cae35}#amB.auto{background:#dfe9f6;color:#2f5682}#amB.auto i{background:#6a9ad8}.schR{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;justify-content:center}.schR b{width:100%;font-weight:400}.schR select{font:15px Jua,sans-serif;padding:4px;border-radius:8px}#menuP ul{gap:8px}
 .egg{width:26px;height:33px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;box-shadow:inset -3px -4px 0 rgba(120,70,30,.15);flex:none}
 body[data-test="1"] #stat::after{content:"시험 모드";font-size:11px;background:#d9822b;color:#fff;border-radius:8px;padding:1px 6px;margin-left:4px}#testB{font-size:13px;opacity:.75}
+#tour{position:fixed;inset:0;z-index:9}#tour[hidden]{display:none}#tourH{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(40,20,8,.55);border:3px solid #ffd96a;pointer-events:none;transition:all .25s}
+#tourH[hidden]{display:block!important;width:0!important;height:0!important;left:50%!important;top:50%!important;border:0}
+#tourB{position:fixed;background:#fffaf0;border:3px solid #e3a23a;border-radius:18px;padding:12px 14px 10px;font:17px/1.5 Jua,sans-serif;color:#6b4129;box-shadow:0 8px 20px rgba(60,30,10,.35)}#tourT{margin:0 0 8px}
+.tnav,.tnav2{display:flex;align-items:center;justify-content:space-between;gap:8px}.tnav2{margin-top:6px}.tnav span{color:#a08060;font-size:14px}
+#tourB button{font:15px Jua,sans-serif;color:#6b4129;background:#fffaf0;border:2px solid #efd8b4;border-radius:14px;min-height:40px;padding:4px 14px}#tourB .pri{background:#ffd96a;border-color:#e3a23a}.tnav2 button{min-height:32px!important;font-size:13px!important;border:0!important;background:none!important;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#tourH{transition:none}}
 #gal{position:fixed;inset:0;z-index:8;background:rgba(40,20,8,.4);display:flex;align-items:center;justify-content:center}#gal[hidden]{display:none}
 .gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0}.gpick button{padding:4px!important;min-height:0!important;border-radius:12px!important;border:3px solid #efd8b4;background:#fff;display:flex;flex-direction:column;gap:2px;font-size:12px!important}.gpick button.on{border-color:#e3a23a;background:#ffe7a6}.gpick img{width:100%;border-radius:8px;display:block}.gbig{width:100%;border-radius:12px;display:block}.gbig.px,.bkpic img.px{image-rendering:pixelated}
 #man{position:fixed;inset:0;z-index:8;background:rgba(40,20,8,.4);display:flex;align-items:center;justify-content:center}#man[hidden]{display:none}
 .mbk{position:relative;width:min(520px,calc(100% - 20px));max-height:calc(100% - 30px);overflow:auto;background:#fffaf0;border:3px solid #d9b98c;border-radius:24px;padding:20px 18px 14px;font:16px/1.6 Jua,sans-serif;color:#6b4129;box-shadow:0 12px 30px rgba(60,30,10,.4)}
 .mbk h2{margin:0 0 8px;font-weight:400;color:#8a5a34;font-size:24px}.mbk>div>svg{width:56px;height:56px;float:right;margin:0 0 6px 8px}.mbk ol,.mbk ul{padding-left:20px;margin:6px 0}.mbk li{margin:3px 0}.mbk b{font-weight:400;color:#c0602a}
 .mrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mchip{display:inline-flex;align-items:center;gap:4px;background:#fff1d6;border-radius:12px;padding:2px 8px 2px 4px;font-size:13px}.mchip svg{width:24px;height:24px}.mic svg{width:34px;height:34px;stroke:#8a5a34;fill:none;stroke-width:1.8}.mnote{color:#a08060;font-size:14px}
+.mrl{list-style:none;padding:0!important;margin:8px 0}.mrw{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #efd8b4}.mrw>svg,.mrw .mic svg{width:34px;height:34px;flex:none}.mrw .mic{flex:none}.mbtn{flex:none;display:inline-block;min-width:64px;text-align:center;background:#ffd96a;border:2px solid #e3a23a;border-radius:12px;padding:2px 8px;font-size:14px;color:#5a3215}
 .mnav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}.mnav span{color:#a08060}.mbk .x{position:absolute;right:10px;top:10px}
 #book[hidden]{display:none}
 body:not([data-scene=brooder]):not([data-scene=inc]) #camB{display:none}
@@ -258,6 +265,7 @@ body:not([data-scene=brooder]) #snackBar,body:not([data-scene=brooder]) #padBar,
 <p>참고: <a href="https://www.aces.edu/blog/topics/poultry/chicken-embryo-development/" target="_blank" rel="noopener">앨라배마 협력지도국 「닭 배아의 발달」</a>, <a href="https://extension.illinois.edu/candling-eggs" target="_blank" rel="noopener">일리노이 대학 협력지도국 「검란」</a>. 그림은 이해를 돕기 위해 단순하게 그렸어요.</p></div>
 <div class="panel" id="diaryP" hidden><h2>병아리 수첩</h2><button class="x" data-close>닫기</button><p id="diaryH" style="margin:0 0 6px"></p><textarea id="diaryT" maxlength="200" rows="3" placeholder="오늘 알과 병아리는 어땠나요?"></textarea><small id="diaryC"></small><button id="diaryS" class="pri">수첩에 적기</button><ul id="diaryL"></ul></div>
 <div id="doneBar" hidden><span>이 판은 마쳤어요. 이제 보기만 할 수 있어요.</span><button data-bk>수첩 보기</button><button id="doneNew" class="pri">새 게임</button></div>
+<div id="tour" hidden><div id="tourH"></div><div id="tourB"><p id="tourT"></p><div class="tnav"><button id="tourPv">이전</button><span id="tourN"></span><button id="tourNx" class="pri">다음</button></div><div class="tnav2"><button id="tourBook">그림 매뉴얼 보기</button><button id="tourX">건너뛰기</button></div></div></div>
 <div id="gal" hidden><div class="mbk"><button id="galX" class="x">닫기</button><div id="galIn"></div></div></div>
 <div id="man" hidden><div class="mbk"><button id="manX" class="x">닫기</button><div id="manIn"></div><div class="mnav"><button id="manPv">앞 쪽</button><span id="manN"></span><button id="manNx" class="pri">다음 쪽</button></div></div></div>
 <div id="book" hidden><div class="bkbar"><button id="bookP" class="pri" hidden>인쇄하기</button><button id="bookD" class="pri" hidden>수첩 파일로 저장</button><button id="bookI">그림으로 저장</button><button id="bookX8">사진: 8비트로</button><button data-bwed>쓴 글 고치기</button><button id="bookX">닫기</button></div><p id="bookM" class="bkmsg" hidden></p><div id="bookImg" hidden></div><div id="bookIn"></div></div>
@@ -276,5 +284,6 @@ body:not([data-scene=brooder]) #snackBar,body:not([data-scene=brooder]) #padBar,
 <script src="js/game.js"></script>
 <script src="js/book.js"></script>
 <script src="js/man.js"></script>
+<script src="js/tour.js"></script>
 </body>
 </html>
