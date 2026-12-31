@@ -6,7 +6,7 @@ const TOUR={inc:[...TOUR_TOP,['[data-a="set"]','이 버튼을 눌러 알을 부�
     [null,'물통, 모이통, 보온등, 패드는 화면에서 직접 눌러도 돌볼 수 있어요.'],...TOUR_END]};
 let TS=null;
 function vis(el){if(!el)return false;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)return false;let e=el;while(e&&e!==document.body){const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden'||e.hidden)return false;e=e.parentElement}return true}
-function startTour(){if(!S||play)return;closePanels();$('man').hidden=true;const sc=scene==='inc'?'inc':'brooder';const steps=TOUR[sc].map(([q,t])=>[q?document.querySelector(q):null,t,q]).filter(([el,,q])=>!q||vis(el));
+function startTour(){if(!S||play)return;markTour();closePanels();$('man').hidden=true;const sc=scene==='inc'?'inc':'brooder';const steps=TOUR[sc].map(([q,t])=>[q?document.querySelector(q):null,t,q]).filter(([el,,q])=>!q||vis(el));
   if(!steps.length)return;TS={steps,i:0,sc};$('tour').hidden=false;drawTour()}
 function drawTour(){const {steps,i}=TS,[el,t]=steps[i],hl=$('tourH'),bb=$('tourB'),W0=innerWidth,H0=innerHeight;
   $('tourT').textContent=t;$('tourN').textContent=`${i+1} / ${steps.length}`;$('tourPv').disabled=i===0;$('tourNx').textContent=i===steps.length-1?'다 봤어요':'다음';
@@ -15,13 +15,16 @@ function drawTour(){const {steps,i}=TS,[el,t]=steps[i],hl=$('tourH'),bb=$('tourB
   const bw2=Math.min(320,W0-24);bb.style.width=bw2+'px';const bh=bb.offsetHeight||110;
   let x=r?r.left+r.width/2-bw2/2:(W0-bw2)/2,y=r?(r.bottom+14+bh<H0?r.bottom+14:r.top-14-bh):(H0-bh)/2;
   x=Math.max(12,Math.min(W0-bw2-12,x));y=Math.max(12,Math.min(H0-bh-12,y));bb.style.left=x+'px';bb.style.top=y+'px'}
-function endTour(){TS=null;$('tour').hidden=true;if(S){S.tourSeen=1;save()}}
+const TK='gtb-tour-seen';const tourSeen=()=>{try{return!!localStorage.getItem(TK)}catch(e){return true}};function markTour(){try{localStorage.setItem(TK,'1')}catch(e){}}
+/* 이미 게임을 하던 기기는 본 것으로 치기 */
+try{if(!tourSeen()&&localStorage.getItem(SK))markTour()}catch(e){}
+function endTour(){TS=null;$('tour').hidden=true;markTour()}
 $('tourNx').addEventListener('click',e=>{e.stopPropagation();if(!TS)return;if(TS.i<TS.steps.length-1){TS.i++;drawTour()}else endTour()});
 $('tourPv').addEventListener('click',e=>{e.stopPropagation();if(TS&&TS.i>0){TS.i--;drawTour()}});
 $('tourX').addEventListener('click',e=>{e.stopPropagation();endTour()});
 $('tourBook').addEventListener('click',e=>{e.stopPropagation();endTour();openMan()});
+$('manTour').addEventListener('click',()=>{$('man').hidden=true;unlockAudio();if(S&&!play&&$('start').hidden){startTour();return}if(loadSave()){$('bCont').click();setTimeout(startTour,700)}else dlg('<b>화면 둘러보기</b><br>새 게임을 시작하면 게임 화면에서 버튼을 하나씩 알려 줘요.',[['닫기'],['새 게임 시작',()=>$('bNew').click()]])});
 addEventListener('resize',()=>{if(TS)drawTour()});
-/* 게임 안 '매뉴얼' 버튼은 둘러보기로, 시작 화면 '매뉴얼'은 그림 매뉴얼로 */
-$('manB2').addEventListener('click',e=>{e.stopImmediatePropagation();closePanels();$('man').hidden=true;startTour()},true);
+$('manB2').addEventListener('click',()=>{closePanels();openMan()});
 /* 첫 판 첫날에 한 번 저절로 (건너뛰기 있음) */
-setInterval(()=>{try{if(S&&!play&&!S.tourSeen&&S.goalAsked&&S.day<1&&$('dlg').hidden&&$('start').hidden&&$('man').hidden&&!TS)startTour()}catch(e){}},2600);
+setInterval(()=>{try{if(S&&!play&&!tourSeen()&&S.goalAsked&&$('dlg').hidden&&$('start').hidden&&$('man').hidden&&!TS)startTour()}catch(e){}},2600);

@@ -102,6 +102,7 @@ body[data-test="1"] #stat::after{content:"시험 모드";font-size:11px;backgrou
 .mbk h2{margin:0 0 8px;font-weight:400;color:#8a5a34;font-size:24px}.mbk>div>svg{width:56px;height:56px;float:right;margin:0 0 6px 8px}.mbk ol,.mbk ul{padding-left:20px;margin:6px 0}.mbk li{margin:3px 0}.mbk b{font-weight:400;color:#c0602a}
 .mrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mchip{display:inline-flex;align-items:center;gap:4px;background:#fff1d6;border-radius:12px;padding:2px 8px 2px 4px;font-size:13px}.mchip svg{width:24px;height:24px}.mic svg{width:34px;height:34px;stroke:#8a5a34;fill:none;stroke-width:1.8}.mnote{color:#a08060;font-size:14px}
 .mrl{list-style:none;padding:0!important;margin:8px 0}.mrw{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #efd8b4}.mrw>svg,.mrw .mic svg{width:34px;height:34px;flex:none}.mrw .mic{flex:none}.mbtn{flex:none;display:inline-block;min-width:64px;text-align:center;background:#ffd96a;border:2px solid #e3a23a;border-radius:12px;padding:2px 8px;font-size:14px;color:#5a3215}
+.mtour{display:block;margin:6px auto 0;font-size:14px!important;min-height:36px!important}
 .mnav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px}.mnav span{color:#a08060}.mbk .x{position:absolute;right:10px;top:10px}
 #book[hidden]{display:none}
 body:not([data-scene=brooder]):not([data-scene=inc]) #camB{display:none}
@@ -267,7 +268,7 @@ body:not([data-scene=brooder]) #snackBar,body:not([data-scene=brooder]) #padBar,
 <div id="doneBar" hidden><span>이 판은 마쳤어요. 이제 보기만 할 수 있어요.</span><button data-bk>수첩 보기</button><button id="doneNew" class="pri">새 게임</button></div>
 <div id="tour" hidden><div id="tourH"></div><div id="tourB"><p id="tourT"></p><div class="tnav"><button id="tourPv">이전</button><span id="tourN"></span><button id="tourNx" class="pri">다음</button></div><div class="tnav2"><button id="tourBook">그림 매뉴얼 보기</button><button id="tourX">건너뛰기</button></div></div></div>
 <div id="gal" hidden><div class="mbk"><button id="galX" class="x">닫기</button><div id="galIn"></div></div></div>
-<div id="man" hidden><div class="mbk"><button id="manX" class="x">닫기</button><div id="manIn"></div><div class="mnav"><button id="manPv">앞 쪽</button><span id="manN"></span><button id="manNx" class="pri">다음 쪽</button></div></div></div>
+<div id="man" hidden><div class="mbk"><button id="manX" class="x">닫기</button><div id="manIn"></div><button id="manTour" class="mtour">화면 둘러보기 다시 보기</button><div class="mnav"><button id="manPv">앞 쪽</button><span id="manN"></span><button id="manNx" class="pri">다음 쪽</button></div></div></div>
 <div id="book" hidden><div class="bkbar"><button id="bookP" class="pri" hidden>인쇄하기</button><button id="bookD" class="pri" hidden>수첩 파일로 저장</button><button id="bookI">그림으로 저장</button><button id="bookX8">사진: 8비트로</button><button data-bwed>쓴 글 고치기</button><button id="bookX">닫기</button></div><p id="bookM" class="bkmsg" hidden></p><div id="bookImg" hidden></div><div id="bookIn"></div></div>
 <div class="panel" id="careP" hidden><h2>육추장 돌보기</h2><button class="x" data-close>닫기</button><div id="careG"></div><p id="careM"></p></div>
 <div class="panel" id="chkP" hidden><h2>병아리 상태</h2><button class="x" data-close>닫기</button><div id="chkS" class="gtab"></div><div id="chkL"></div></div>

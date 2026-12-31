@@ -2,7 +2,7 @@
 function manPages(){const C=CFG,B=C.br,P=C.pt,ic=id=>{const e=$(id),v=e&&e.querySelector&&e.querySelector('svg');return v&&v.outerHTML?`<span class="mic">${v.outerHTML}</span>`:''};
   const chip=t=>`<span class="mbtn">${t}</span>`,row=(i,t)=>`<li class="mrw">${i}<span>${t}</span></li>`,list=a=>`<ul class="mrl">${a.map(([i,t])=>row(i,t)).join('')}</ul>`;
   return[
- ['경태의 병아리',`${faceSvg('#f3d36a')}${list([[eggSvg('#f1e2c8'),'알을 따뜻하게 품어 병아리로 깨워요.'],[faceSvg('#e9b877'),'병아리를 21일 동안 돌봐요.'],[chip('졸업'),'21일이 되면 <b>삐약이 졸업</b>!'],[ic('diaryB'),'기른 기록이 <b>병아리 수첩</b>이 돼요.']])}<p class="mnote">게임 안에서 메뉴(≡) → 매뉴얼을 누르면 화면의 버튼을 하나씩 알려 줘요.</p>`],
+ ['경태의 병아리',`${faceSvg('#f3d36a')}${list([[eggSvg('#f1e2c8'),'알을 따뜻하게 품어 병아리로 깨워요.'],[faceSvg('#e9b877'),'병아리를 21일 동안 돌봐요.'],[chip('졸업'),'21일이 되면 <b>삐약이 졸업</b>!'],[ic('diaryB'),'기른 기록이 <b>병아리 수첩</b>이 돼요.']])}<p class="mnote">아래 '화면 둘러보기 다시 보기'를 누르면 게임 화면에서 버튼을 하나씩 알려 줘요.</p>`],
  ['처음 시작하기',list([[chip('새 게임'),'시작 화면에서 눌러요.'],[chip('미션형'),'할 일을 다 하면 다음 날로. 처음엔 이걸 추천해요.'],[chip('3일형'),'진짜 시간이 흘러요. 밤과 학교 시간엔 자동으로 돌봐 줘요.'],[chip('수동'),'내가 직접 돌볼 땐 위쪽 버튼을 "수동"으로!']])],
  ['부화기에서 매일 할 일',`${list([[chip('알 넣기'),'이 버튼을 눌러 알을 넣어요.'],[chip('온도·습도'),'이 버튼을 눌러 숫자를 맞춰요.'],[chip('검란하기'),'알 속을 불빛에 비춰 봐요. 안 자라는 알은 빼요.'],[chip('다음 날로'),'할 일을 다 하면 눌러요.']])}<p class="mnote">${C.hatchDay}일째에 알이 깨어나요!</p>`],
  ['육추장에서 매일 할 일',`${list([[chip('모이통'),'눌러서 모이를 채워요.'],[chip('물통'),'눌러서 물을 채워요. 물은 공짜!'],[chip('패드'),'똥이 많아지면 눌러서 갈아요.'],[chip('보온등'),'눌러서 온도를 맞춰요.']])}<p class="mnote">화면에 있는 물건을 직접 눌러요.</p>`],
