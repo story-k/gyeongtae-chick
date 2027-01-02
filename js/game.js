@@ -542,7 +542,8 @@ function drawCandle(){
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f6e6cc';ctx.font='18px Jua,sans-serif';
   const ty=Math.max(236,y-u*1.42);ctx.fillText(`${i+1}번 알 · 부화 ${d}일째 · ${CD.k+1}/${CD.idx.length}`,x,ty);
   if(e.lc&&e.lc<d){const tu=Math.min(u*.3,70),tx=Math.max(tu*.7,x-u*.9),tyy=y-u*.25;const [k2,g2]=eggKind(e,e.lc);candleArt(ctx,tx,tyy,tu,k2,e.lc,g2,e.sd||i*97);
-    ctx.font='13px Jua,sans-serif';ctx.fillStyle='#d9c2a0';ctx.fillText(`지난번 ${e.lc}일째`,tx,tyy+16)}
+    ctx.font='13px Jua,sans-serif';ctx.fillStyle='#d9c2a0';ctx.fillText(`지난번 ${e.lc}일째`,tx,tyy+16);
+    if(kind!=='inf'){ctx.font='15px Jua,sans-serif';ctx.fillStyle=kind==='dead'?'#ffb0a0':'#cfe8b0';ctx.fillText(kind==='dead'&&g2===gd?'지난번이랑 똑같아 보여요…':kind==='dead'?'지난번보다 안 자란 것 같아요':'지난번보다 자랐어요',x,ty+24)}}
 }
 function openRef(){closePanels();const rows=[...CANDLE_REF.map(([d,t,s])=>['fert',d,t,s]),...CANDLE_SPECIAL.map(([k,t,s])=>[k,12,t,s])];
   $('refL').innerHTML=rows.map((r,j)=>`<li class="rf"><canvas data-j="${j}"></canvas><canvas data-j="${j}" data-in="1"></canvas><div><b>${esc(r[2])}</b><small>${esc(r[3])}</small></div></li>`).join('');

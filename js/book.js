@@ -129,7 +129,8 @@ const _earned=earned;earned=function(){return S&&S.test?[]:_earned()};
 
 /* 기르기 기록: 숫자로 저절로 세기 (예전 판은 지금부터 0으로 세기 시작) */
 function st2(){if(!S.st2)S.st2={egg:{},out:0,feed:0,sn:{},water:0,cure:{vit:0,shot:0},fix:0,earn:0,pt0:S.pt,since:gDay()};return S.st2}
-const _setEggs2=setEggs;setEggs=function(){const had=!!S.inc;const r=_setEggs2.apply(this,arguments);try{if(!had&&S.inc){const t=st2();for(const e of S.inc.eggs)t.egg[e.b]=(t.egg[e.b]|0)+1}}catch(e){}return r};
+const _setEggs2=setEggs;setEggs=function(){const had=!!S.inc;const r=_setEggs2.apply(this,arguments);try{if(!had&&S.inc){const t=st2();for(const e of S.inc.eggs)t.egg[e.b]=(t.egg[e.b]|0)+1}
+    if(!had&&S.inc){const F=S.inc.eggs.filter(e=>e.fert&&e.dd==null),r=Math.random();let k=r<.15?0:r<.75?1:2;k=Math.min(k,F.length>=5?2:F.length>=2?1:0);for(let j=0;j<k;j++){const e=F.splice(Math.random()*F.length|0,1)[0];e.dd=5+(Math.random()*5|0)}}}catch(e){}return r};
 const _cand=candleAns;candleAns=function(keep){try{if(!keep)st2().out++}catch(e){}return _cand.apply(this,arguments)};
 const _useFeed=useFeed;useFeed=function(n){const ok=_useFeed.apply(this,arguments);try{if(ok&&!play&&S){st2().feed+=n;if(chicks.length&&scene==='brooder'&&!(S.ph||[]).includes('feed'))setTimeout(()=>autoSnap('feed','처음 모이 주는 날'),1800)}}catch(e){}return ok};
 const _grab=grabSnack;grabSnack=function(){const k=snackSel,had=S&&(S.inv['sn_'+k]|0);const r=_grab.apply(this,arguments);try{if(S&&!play&&k&&(S.inv['sn_'+k]|0)<had){const t=st2();const first=!t.sn[k];t.sn[k]=(t.sn[k]|0)+1;
@@ -161,7 +162,7 @@ function statPage(){const t=st2(),r=recOf(),L=allChickD().sort((a,b)=>a.born-b.b
   </table>${t.since>1?`<p class="bkn">숫자 기록은 ${t.since}일째부터 셌어요.</p>`:''}</section>`}
 /* 병아리별 간식·검란 기록·아이 이름 */
 const _snE=snackEaten;snackEaten=function(c,s){try{if(c&&c.d&&s&&!play){const m=c.d.snk=c.d.snk||{};m[s.k]=(m[s.k]|0)+1}}catch(e){}return _snE.apply(this,arguments)};
-const _cand2=candleAns;candleAns=function(keep){try{const i=CD.idx[CD.k],e=S.inc.eggs[i],[kind]=eggKind(e,incDayN());S.cl=S.cl||[];S.cl.push([incDayN(),keep?1:0,kind==='fert'?1:0,e.b]);if(S.cl.length>400)S.cl.splice(0,S.cl.length-400);if(!keep&&kind!=='fert')logE('검란해서 자라지 않는 알을 꺼냈어요')}catch(e){}return _cand2.apply(this,arguments)};
+const _cand2=candleAns;candleAns=function(keep){try{const i=CD.idx[CD.k],e=S.inc.eggs[i],[kind]=eggKind(e,incDayN());S.cl=S.cl||[];S.cl.push([incDayN(),keep?1:0,kind==='fert'?1:0,e.b]);if(S.cl.length>400)S.cl.splice(0,S.cl.length-400);if(!keep&&kind==='inf')logE('검란해서 무정란을 꺼냈어요');if(!keep&&kind==='dead')logE('자라다 멈춘 알을 알아채고 꺼냈어요')}catch(e){}return _cand2.apply(this,arguments)};
 const cleanN=v=>(v||'').replace(/[<>&"'\\]/g,'').trim().slice(0,10);
 function askPname(then){dlg(`<b>졸업장에 들어갈 이름</b><br>병아리를 기른 사람의 이름을 적어 주세요.<br><input id="pnI" maxlength="10" value="${esc(S.pname||'')}" aria-label="이름">`,[['나중에',()=>then&&then()],['이름 넣기',()=>{const v=cleanN($('pnI').value);if(v){S.pname=v;save()}then&&then()}]])}
 const _grad=graduate;graduate=function(){const first=!S.grad;const r=_grad.apply(this,arguments);try{if(S.grad&&!S.grad.date)S.grad.date=new Date().toLocaleDateString('ko-KR');save();}catch(e){}return r};
